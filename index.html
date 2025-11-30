@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Info App</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+        overflow: hidden;
+
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-container {
+        background: white;
+        padding: 20px;
+        width: 400px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .form-container input, .form-container select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .input-field {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    height: 45px;       /* Ensures equal height */
+    box-sizing: border-box;
+}
+
+
+    .form-container button {
+        width: 100%;
+        padding: 10px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    table {
+        width: 80%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th {
+        background: #4a90e2;
+        color: white;
+    }
+
+    #deleteLast {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 20px;
+        background: red;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 200px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1> Student Information App</h1>
+
+<div class="form-container">
+    
+    <!-- Student Name -->
+    <input type="text" 
+           id="name" 
+           class="input-field"
+           placeholder="Student Name" 
+           required
+           pattern="[A-Za-z ]{3,20}" 
+           maxlength="20">
+
+    <!-- Roll Number -->
+    <input type="number" 
+           id="roll" 
+           class="input-field"
+           placeholder="Roll Number" 
+           required
+           min="1" max="9999">
+
+    <!-- Standard Dropdown -->
+    <select id="standard" class="input-field" required>
+        <option value="">Select Standard</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option>
+        <option>9</option><option>10</option>
+        <option>11 Science</option><option>11 Commerce</option><option>11 Arts</option>
+        <option>12 Science</option><option>12 Commerce</option><option>12 Arts</option>
+        <option>FYBSc</option><option>SYBSc</option><option>TYBSc</option>
+        <option>FYBA</option><option>SYBA</option><option>TYBA</option>
+    </select>
+
+    <!-- Marks -->
+    <input type="number" 
+           id="marks" 
+           class="input-field"
+           placeholder="Marks" 
+           required
+           min="0" max="100">
+
+    <button onclick="addStudent()">Add Student</button>
+</div>
+
+
+<table id="studentTable">
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Standard</th>
+        <th>Marks</th>
+    </tr>
+</table>
+
+<button id="deleteLast" onclick="deleteLast()">Delete Student</button>
+
+<script>
+let students = [];
+
+function addStudent() {
+
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+    let standard = document.getElementById("standard").value;
+    let marks = document.getElementById("marks").value;
+
+    let student = { name, roll, standard, marks };
+    students.push(student);
+
+    renderTable();
+
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+    document.getElementById("standard").value = "";
+    document.getElementById("marks").value = "";
+}
+
+function renderTable() {
+    let table = document.getElementById("studentTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Standard</th>
+            <th>Marks</th>
+        </tr>
+    `;
+
+    students.forEach((s) => {
+        let row = `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.roll}</td>
+                <td>${s.standard}</td>
+                <td>${s.marks}</td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+function deleteLast() {
+    students.pop();
+    renderTable();
+}
+</script>
+
+</body>
+</html>
